@@ -1,0 +1,100 @@
+[app]
+log_level = "info"
+start_on_login = false
+log_transcripts = true
+
+[hotkey]
+enabled = true
+trigger = "left_command,left_command"
+max_interval_ms = 350
+mode = "toggle"
+
+[audio]
+input_device = "default"
+sample_rate = 16000
+channels = 1
+format = "wav"
+max_record_seconds = 300
+silence_detection = true
+silence_rms_threshold = 0.0001
+silence_peak_threshold = 0.001
+preprocess_with_ffmpeg = true
+ffmpeg_path = "ffmpeg"
+ffmpeg_sample_rate = 16000
+ffmpeg_channels = 1
+ffmpeg_extra_args = ""
+
+[asr]
+provider = "mlx-whisper"
+model = "mlx-community/whisper-large-v3-turbo"
+preload_model = true
+language = "en"
+task = "transcribe"
+dtype = "float16"
+temperature = "0.0"
+condition_on_previous_text = false
+initial_prompt = ""
+manual_bias_terms = ""
+asr_context_mode = "provider_default"
+max_context_prompt_chars = 300
+max_bias_terms = 20
+include_selection_in_asr_context = false
+include_clipboard_in_asr_context = false
+word_timestamps = false
+verbose = false
+compression_ratio_threshold = 2.4
+logprob_threshold = -1.0
+no_speech_threshold = 0.6
+hallucination_silence_threshold = 0.0
+return_timestamps = false
+return_chunks = false
+max_new_tokens = 0
+draft_model = ""
+num_draft_tokens = 4
+
+[correction]
+enabled = true
+provider = "openai-compatible"
+base_url = "https://api.deepseek.com"
+model = "deepseek-v4-flash"
+api_key_env = "DICTATION_LLM_API_KEY"
+timeout_seconds = 15
+
+[context]
+enabled = true
+include_focused_app = true
+include_window_title = true
+include_selected_text = false
+include_clipboard = false
+
+[feedback]
+enabled = true
+start_sound = "/System/Library/Sounds/Glass.aiff"
+stop_sound = "/System/Library/Sounds/Pop.aiff"
+error_sound = "/System/Library/Sounds/Basso.aiff"
+volume = 0.5
+async_playback = true
+
+[insertion]
+method = "clipboard_paste"
+restore_clipboard = true
+paste_shortcut = "cmd+v"
+paste_backend = "applescript"
+typing_interval_ms = 0
+pre_paste_delay_ms = 80
+restore_delay_ms = 1200
+verify_clipboard = true
+prompt_for_accessibility = true
+keep_clipboard_on_paste_failure = true
+
+[server]
+enabled = true
+host = "127.0.0.1"
+port = 47832
+allow_lan = false
+auth_token_env = "DICTATION_SERVER_TOKEN"
+
+[error_handling]
+insert_raw_on_correction_failure = true
+ignore_insertion_failure = true
+notify_on_error = true
